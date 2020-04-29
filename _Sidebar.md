@@ -1,2 +1,2 @@
-1.[Home](https://github.com/mriksman/esp-idf-homekit/wiki)
-+ [Hereeee](https://github.com/mriksman/esp-idf-homekit/wiki/next)
+1.[Available Platforms](https://github.com/mriksman/esp-idf-homekit/wiki)
++ [Install ESP SDK and Toolchain](https://github.com/mriksman/esp-idf-homekit/wiki/Install-ESP-SDK-and-Toolchain)
