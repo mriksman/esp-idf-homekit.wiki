@@ -5,6 +5,10 @@
 * [Git Version Control](https://github.com/mriksman/esp-idf-homekit/wiki/Git-Version-Control-and-Project-Version)
 ### ESP
 * [OTA and Partitions](https://github.com/mriksman/esp-idf-homekit/wiki/OTA-and-Partitions)
+* [Events, Tasks, Queues](https://github.com/mriksman/esp-idf-homekit/wiki/Events,-Queues,-Tasks)
+
+
+
 
 
 
