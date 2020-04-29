@@ -4,7 +4,7 @@ NVS
 ---
 Wi-Fi configuration is stored to NVS when `CONFIG_ESP8266_WIFI_NVS_ENABLED` is defined. So previously configured (even if not successful connecting) is stored to NVS. You can retrieve the values by;
 ```c
-esp_wifi_get_config(ESP_IF_WIFI_AP, &wifi_cfg)
+esp_wifi_get_config(ESP_IF_WIFI_AP, &wifi_cfg);
 esp_wifi_get_config(ESP_IF_WIFI_STA, &wifi_cfg)
 ```
 Note; you must call `esp_wifi_set_mode()` before setting the configuration.
