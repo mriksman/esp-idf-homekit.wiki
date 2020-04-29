@@ -97,30 +97,16 @@ Connect and Scan Contention
 ---------------------------
 A common use-case would be; if a connection to the previous AP (station) cannot be made, then start up a Soft AP to allow a user to connect to the ESP and reconfigure. But at the same time, the ESP should continue to retry connecting to the previous AP, in case it comes online again (maybe it was powered off for a period).
 
-When a user initiates a scan, it is possible for one of the connection retries to be attempted -- causing the scan to end prematurely. As such -- a Mutex should be employed to manage access to this resource. ESP SDK offers a few ways to approach this. See 
+When a user initiates a scan, it is possible for one of the connection retries to be attempted -- causing the scan to end prematurely. As such -- a Mutex should be employed to manage access to this resource. ESP SDK offers a few ways to approach this. See https://github.com/mriksman/esp-idf-homekit/wiki/Events,-Queues,-Tasks
 
 
 LwIP Assert Bug ESP8266 RTOS SDK
 --------------------------------
-
 Occasionally an assert would occur in the LwIP code;
+```
+assertion "netconn marked closed" failed: file "C:/VSCode/SDK/esp8266/ESP8266_RTOS_SDK/components/lwip/lwip/src/api/api_msg.c", line 860, function: netconn_drain
+abort() was called at PC 0x4025a868 on core 0
+```
+This was flagged over in the ESP-IDF issues, and apparently fixed with commit **076270e**, on March 9^th^ 2020. ESP8266 RTOS SDK was still linked to commit **c9e3b53** from December 10^th^ 2019.
 
-> assertion \"netconn marked closed\" failed: file
-> \"C:/VSCode/SDK/esp8266/ESP8266\_RTOS\_SDK/components/lwip/lwip/src/api/api\_msg.c\",
-> line 860, function: netconn\_drain
->
-> abort() was called at PC 0x4025a868 on core 0
-
-This was flagged over in the ESP-IDF issues, and apparently fixed with
-commit **076270e**, on March 9^th^ 2020. ESP8266 RTOS SDK was still
-linked to commit **c9e3b53** from December 10^th^ 2019.
-
-![](media/image15.png){width="4.23699365704287in"
-height="1.2146609798775152in"}
-
-To update the submodule being used, open the ESP8266 RTOS SDK folder in
-VSCode, and go to 'Source Control'. Click on **c9e3b53** and select
-branch **2.1.2-esp** (or any later version).
-
-![](media/image16.png){width="4.366197506561679in"
-height="1.099608486439195in"}
+To update the submodule being used, open the ESP8266 RTOS SDK folder in VSCode, and go to 'Source Control'. Click on **c9e3b53** and select branch **2.1.2-esp** (or any later version).
