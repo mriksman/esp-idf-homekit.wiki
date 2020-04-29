@@ -6,11 +6,11 @@ Event Loops
 In the legacy event loop, all possible event types and event data structures had to be defined in `system_event_id_t` enumeration and `system_event_info_t` union, which made it impossible to send custom events to the event loop, and use the event loop for other kinds of events. 
 
 This event loop implementation is started using `esp_event_loop_init()` function. Application typically supplies an _event handler_.
-```
+```c
 esp_event_loop_init(event_handler, NULL);
 ```
 Event handler receives a pointer to the event `structure system_event_t` which describes current event. This structure follows a tagged union pattern: `event_id` member indicates the type of event, and `event_info` member is a union of description structures. Application event handler will typically use `switch(event->event_id)` to handle different kinds of events.
-```
+```c
 static esp_err_t event_handler(void *ctx, system_event_t *event) {
     switch(event->event_id) {
     case SYSTEM_EVENT_STA_START:
@@ -18,12 +18,11 @@ static esp_err_t event_handler(void *ctx, system_event_t *event) {
 
 ### New Event Loop
 New event loop implementation uses esp_event library. In the examples, the default event loop is used, which is a special type of loop used for system events (WiFi events, for example). The handle for this loop is hidden from the user. 
-```
+```c
 ESP_ERROR_CHECK(esp_event_loop_create_default());
 ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &event_handler, NULL));
 ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &event_handler, NULL));
-```
-```
+
 static void event_handler(void* arg, esp_event_base_t event_base, 
 int32_t event_id, void* event_data) {
     if (event_base == WIFI_EVENT && event_id == WIFI_EVENT_STA_START) {
@@ -34,7 +33,7 @@ System events are only posted to the default event loop. You cannot try and crea
 ### Issues with mDNS
 In ESP-IDF, the mDNS component has been updated to automatically register a handler with the new event loop.
 In the old mDNS code, the user was required to call the following function from within the legacy event loop;
-```
+```c
 esp_err_t legacy_event_handler(void *ctx, system_event_t *event) {
     mdns_handle_system_event(ctx, event);
     return ESP_OK;
@@ -44,7 +43,7 @@ esp_err_t legacy_event_handler(void *ctx, system_event_t *event) {
 Task Events
 -----------
 Events can be sent to a task using an intermediary object. Examples of such objects are queues, semaphores, mutexes and event groups. Task notifications are a method of sending an event directly to a task without the need for such an intermediary object.
-```
+```c
 static void retry_connect_task(void * arg)
 {
     uint32_t ul_notifiction_value = 0;
@@ -61,14 +60,14 @@ static void retry_connect_task(void * arg)
 `pdTRUE` will clear the incremented notification value, thus making it act like a binary semaphore.
 
 In another task, you send the command
-```
+```c
 // This sends a notification to the task which will increment the 'notification value'
 xTaskNotifyGive(retry_connect_task_handle);
 ```
 
 ### Event Groups
 Event Groups can be used to indicate events. Tasks can optionally wait with `xEventGroupWaitBits()` or read back the bits they are interested in and decide from there.
-```
+```c
 #define WIFI_SCAN_OR_CONNECT_IN_PROGRESS_BIT       BIT0
 EventGroupHandle_t s_wifi_event_group;
 
@@ -89,7 +88,7 @@ Event Groups are useful for synchronising tasks (like a Semaphore).
 
 ### Mutexes
 Another way to manage access to resources is via Mutex.
-```
+```c
 SemaphoreHandle_t s_wifi_mutex = NULL;
 
 static void _wifi_connect(void* arg) {
@@ -102,7 +101,7 @@ static void _wifi_connect(void* arg) {
 }
 ```
 Initialise the mutex before using it;
-```
+```c
     s_wifi_mutex = xSemaphoreCreateMutex();
 ```
 In the `WIFI_EVENT_STA_DISCONNECTED` or `IP_EVENT_STA_GOT_IP` events, you give back the Mutex `xSemaphoreGive(s_wifi_mutex)` to indicate the connection attempt has finished (failed or successful).
@@ -142,7 +141,7 @@ Component Config | FreeRTOS
 The last option needed to be turned off, as otherwise you would get a Stack Canary panic. Even with the task running with a stack heap of >32KB.
 
 Then, run the following code;
-```
+```c
 char buffer[400];
 vTaskList(buffer);
 ESP_LOGI(TAG, buffer);
