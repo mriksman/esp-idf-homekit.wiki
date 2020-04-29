@@ -37,7 +37,7 @@ Using `idf.py menuconfig | Component Configuration` you can set the 'SPI Flash 
 Changing NVS Partition Size -- Erase and Initialise
 ---------------------------------------------------
 A lot of example code for ESP-IDF has the following NVS initialisation code at the top of `app_main()`
-```
+```c
 esp_err_t err = nvs_flash_init();
 if (err == ESP_ERR_NVS_NO_FREE_PAGES) {
    ESP_ERROR_CHECK(nvs_flash_erase());
@@ -67,7 +67,7 @@ E (49076) httpd: Image validation failed, image is corrupted
 Looking at the function `esp_ota_verify_binary()` in `esp_ota_ops.c`, it checks to make sure the entry address is between `pos->offset` and `pos->offset + pos->size` (start and finish). However, the entry address was set to `0x10a8c` -- assuming that it would be flashed to `app0`.
 
 More peculiar is that it only checks this if flash chip is 1MB or less
-```
+```c
 if (pos‑\>offset + pos‑\>size \<= 0x100000)
 ```
 When I set the partition to be larger and expand past 1MB (but leaving offset at `0x7000`), the error wasn't generated but the subsequent boot into `ota_1` would crash. The only way it would work is if I made `ota_1` start at address `0x110000`;
