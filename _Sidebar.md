@@ -10,6 +10,8 @@
 * [Timers](https://github.com/mriksman/esp-idf-homekit/wiki/Timers)
 * [GPIO](https://github.com/mriksman/esp-idf-homekit/wiki/GPIO)
 * [HTTPd](https://github.com/mriksman/esp-idf-homekit/wiki/HTTPD-and-Testing)
+### HomeKit
+* [HomeKit Notes](https://github.com/mriksman/esp-idf-homekit/wiki/HomeKit)
 
 
 
