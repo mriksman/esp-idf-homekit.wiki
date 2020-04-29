@@ -7,6 +7,7 @@
 * [OTA and Partitions](https://github.com/mriksman/esp-idf-homekit/wiki/OTA-and-Partitions)
 * [Events, Tasks, Queues](https://github.com/mriksman/esp-idf-homekit/wiki/Events,-Queues,-Tasks)
 * [Wi-Fi](https://github.com/mriksman/esp-idf-homekit/wiki/Wi-Fi)
+* [Timers](https://github.com/mriksman/esp-idf-homekit/wiki/Timers)
 
 
 
