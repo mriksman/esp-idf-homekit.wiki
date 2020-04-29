@@ -9,6 +9,9 @@
 * [Wi-Fi](https://github.com/mriksman/esp-idf-homekit/wiki/Wi-Fi)
 * [Timers](https://github.com/mriksman/esp-idf-homekit/wiki/Timers)
 * [GPIO](https://github.com/mriksman/esp-idf-homekit/wiki/GPIO)
+* [HTTPd](https://github.com/mriksman/esp-idf-homekit/wiki/HTTPD-and-Testing)
+
+
 
 
 
