@@ -107,6 +107,6 @@ Occasionally an assert would occur in the LwIP code;
 assertion "netconn marked closed" failed: file "C:/VSCode/SDK/esp8266/ESP8266_RTOS_SDK/components/lwip/lwip/src/api/api_msg.c", line 860, function: netconn_drain
 abort() was called at PC 0x4025a868 on core 0
 ```
-This was flagged over in the ESP-IDF issues, and apparently fixed with commit **076270e**, on March 9^th^ 2020. ESP8266 RTOS SDK was still linked to commit **c9e3b53** from December 10^th^ 2019.
+This was flagged over in the ESP-IDF issues, and apparently fixed with commit `076270e`, on March 9th 2020. ESP8266 RTOS SDK was still linked to commit `c9e3b53` from December 10th 2019.
 
-To update the submodule being used, open the ESP8266 RTOS SDK folder in VSCode, and go to 'Source Control'. Click on **c9e3b53** and select branch **2.1.2-esp** (or any later version).
+To update the submodule being used, open the ESP8266 RTOS SDK folder in VSCode, and go to 'Source Control'. Click on `c9e3b53` and select branch `2.1.2-esp` (or any later version).
