@@ -86,3 +86,9 @@ I (212) cpu_start: Compile time: Mar 20 2020 17:51:56
 I (218) cpu_start: ELF file SHA256: 1ee1c302f506be0a...
 I (224) cpu_start: ESP-IDF: v4.2-dev-781-g47253a827
 ```
+Although the ESP8266 now supports this, the data is not being stored in the correct memory address. To work around this issue, move the following lines in `components/esp8266/ld/esp8266.project.ld.in` from line 200 to line 168
+```
+    *(.rodata_desc .rodata_desc.*)
+    *(.rodata_custom_desc .rodata_custom_desc.*) 
+```
+Notice both the `.text` and the `.rodata` is being stored in the `iram0_2_seg` section. And `.text` is listed first. So we need the `esp_app_desc` to be located in `.text` so it is in the right memory location at address `0x40200010`
