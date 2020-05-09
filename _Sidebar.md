@@ -10,6 +10,7 @@
 * [Timers](https://github.com/mriksman/esp-idf-homekit/wiki/Timers)
 * [GPIO](https://github.com/mriksman/esp-idf-homekit/wiki/GPIO)
 * [HTTPd](https://github.com/mriksman/esp-idf-homekit/wiki/HTTPD-and-Testing)
+* [Server Side Events](https://github.com/mriksman/esp-idf-homekit/wiki/HTTP-Server-Side-Events)
 * [Reducing Bin Size](https://github.com/mriksman/esp-idf-homekit/wiki/Reducing-Program-Size)
 ### HomeKit
 * [HomeKit Notes](https://github.com/mriksman/esp-idf-homekit/wiki/HomeKit)
