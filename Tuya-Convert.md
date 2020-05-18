@@ -57,8 +57,7 @@ Log on using either method (via IP or serial)
 git clone https://github.com/ct-Open-Source/tuya-convert
 cd tuya-convert
 ./install_prereq.sh
-``` 
-
+```
 ### Preparing Firmware
 The Tuya-Convert comes with a copy of Tasmota and ESPurna bin files. You can also use a bin file created in Arduino or any other third party. 
 
@@ -75,8 +74,9 @@ your_program.bin
 ```
 trunc bootloader.bin 32768
 trunc partition-table.bin 24576
-ota_data_initial.bin has already been padded to 8K.
 ```
+`ota_data_initial.bin` has already been padded to 8K.
+
 4. Now glue them all together;
 `copy /b bootloader.bin+partition-table.bin+ota_data_initial.bin+your_program.bin thirdparty.bin`
 5. Place `thirdparty.bin` in your `files` directory within the `tuya-convert` folder from the previous section.
