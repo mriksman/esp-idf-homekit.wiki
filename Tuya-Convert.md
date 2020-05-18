@@ -1,4 +1,3 @@
-# Tuya Convert
 If you buy a light switch from AliExpress and it supports Tuya (or 'Smart Life'), then you can flash it with your own ESP-IDF based program.
 
 ## Prepare a Raspberry Pi Zero W
