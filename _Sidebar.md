@@ -15,6 +15,8 @@
 * [Reducing Bin Size](https://github.com/mriksman/esp-idf-homekit/wiki/Reducing-Program-Size)
 ### HomeKit
 * [HomeKit Notes](https://github.com/mriksman/esp-idf-homekit/wiki/HomeKit)
+### Tuya
+* [Tuya Convert](https://github.com/mriksman/esp-idf-homekit/wiki/Tuya-Convert)
 
 
 
