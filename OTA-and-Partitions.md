@@ -55,6 +55,7 @@ For ESP-IDF, you can build a binary application bound for `ota_1` as per normal 
 -   Load (via serial) an application into `ota_0`
 -   Create the `hello_world` example, and simply `idf build` to create the bin file
 -   Use the application in `ota_0` to load the `hello_world.bin` into `ota_1`
+
 But for ESP8266 RTOS SDK, it doesn't work. `eps_ota_end()` complains;
 ```
 D (48942) esp_image: reading image header @ 0x70000
